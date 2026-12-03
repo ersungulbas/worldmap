@@ -16,6 +16,18 @@ const ADS = process.env.ADS_CLIENT ? { client: process.env.ADS_CLIENT, slot: pro
 if (ADS.client && !/^ca-pub-\d{16}$/.test(ADS.client)) throw new Error(`ads.client should look like ca-pub-0000000000000000, got ${ADS.client}`);
 // client id alone: site verification only (meta tag + ads.txt); client + slot: consent banner and ads
 const ADS_ON = !!(ADS.client && ADS.slot);
+// Travelpayouts partner script (affiliate programme). Loaded on every page, as the partner dashboard requires for site verification.
+const TP = (C.affiliate && C.affiliate.travelpayouts) || '';
+if (TP && !/^https:\/\/tp-em\.com\/[A-Za-z0-9]+\.js(\?t=\d+)?$/.test(TP)) throw new Error(`affiliate.travelpayouts should be a https://tp-em.com/... .js address, got ${TP}`);
+const tpTag = TP ? `<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = '${TP}';
+      document.head.appendChild(script);
+  })();
+</script>` : '';
 const write = (f, data) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
 const copy = (from, to) => write(to, fs.readFileSync(from));
 
@@ -190,6 +202,7 @@ ${icons}
 ${fontsHead}
 <link rel="preload" href="/assets/world.json?v=${V['world.json']}" as="fetch" crossorigin>
 ${adsMeta}
+${tpTag}
 ${langRedirect}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
     const noscript = `<noscript><div style="position:fixed;inset:0;z-index:50;background:var(--ocean);padding:32px 20px;font:500 17px/1.6 var(--f-body)">
@@ -250,6 +263,7 @@ ${fontsHead}
 <link rel="preload" href="/assets/fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/page.css?v=${V['page.css']}">
+${tpTag}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}${extraHead}
 <header class="top"><a class="brand" href="${P.app}">worldmap<span>.tech</span></a>
 <nav><a class="btn ghost" href="${PAGES[other(lang)][key]}" hreflang="${other(lang)}" lang="${other(lang)}">${t.other}</a><a class="btn" href="${P.app}">${t.back}</a></nav></header>
@@ -352,6 +366,7 @@ ${more.length ? `<h2>${tr ? 'Diğer yazılar' : 'More guides'}</h2>
 ${icons}
 ${fontsHead}
 <link rel="stylesheet" href="/assets/page.css?v=${V['page.css']}">
+${tpTag}
 <main class="nf"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10.5 25h43M10.5 39h43"/></g><circle cx="47" cy="17" r="6" fill="#ff9f43"/></svg>
 <h1>${esc(NF.tr.title)}</h1><p class="lead">${esc(NF.tr.text)}</p><p><a class="btn" href="/tr/">${esc(NF.tr.button)}</a></p>
 <h1 lang="en" style="margin-top:44px">${esc(NF.en.title)}</h1><p class="lead" lang="en">${esc(NF.en.text)}</p><p lang="en"><a class="btn" href="/">${esc(NF.en.button)}</a></p></main>
