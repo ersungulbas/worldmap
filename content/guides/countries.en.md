@@ -4,6 +4,7 @@ title: How Many Countries Are There in the World?
 description: Most lists say 195, but it depends on who's counting. How UN members, observer states and territories add up, and how our map counts them.
 updated: 2026-11-04
 related: continents, counting, levels
+travel: esim
 ---
 The most common answer is 195: the 193 member states of the United Nations plus its two observer states, the Holy See (Vatican City) and Palestine. That number is a convention, though, not a law of nature. Add places whose recognition is split, or territories that run much of their own affairs, and you'll find serious lists with well over 300 entries. Which number is "right" depends on the question you're actually asking.
 
