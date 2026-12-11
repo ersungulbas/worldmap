@@ -91,6 +91,12 @@ body:has(#intro) #app{position:relative;inset:auto;height:100vh;height:100svh}
 #intro ul{padding-left:20px}
 #intro li{margin:6px 0}
 #intro a{color:var(--accent);font-weight:700}
+#intro .trip{margin:28px 0;padding:16px 18px;border:1px solid var(--chrome-line);border-radius:14px}
+#intro .trip h2{font-size:20px;margin:0 0 8px}
+#intro .trip p{margin:0 0 12px}
+#intro .trip p:last-child{margin-bottom:0}
+#intro .trip .meta{font-size:14px;opacity:.75}
+#intro .trip .btn{display:inline-flex;padding:9px 15px;border:1px solid var(--chrome-line);border-radius:12px;text-decoration:none}
 #intro details{border-top:1px solid var(--chrome-line);padding:10px 0}
 #intro summary{font-weight:700;cursor:pointer}
 #intro details p{margin:8px 0 0}
@@ -269,6 +275,12 @@ a:focus-visible,#legal button:focus-visible,#res .tg:focus-visible{outline:2px s
 <p>Your level grows with your count: Curious Traveler from your first country, Wanderer at 5, Explorer at 10, Globetrotter at 20, Passport Pro at 35, Travel Legend at 60 and Citizen of the World at 100. It is a light way to see how far you've come and what the next milestone looks like.</p>
 <h2>What counts as a visit?</h2>
 <p>That is your call, and there is no single right answer. Some travelers count an airport transfer, others only count a country once they've spent a night there or left the airport. Whatever rule you pick, using the same rule for every country is what makes your map honest. <a href="/guides/what-counts-as-visiting-a-country/">Our guide on what counts as a visit</a> walks through layovers, cruise stops and border day trips.</p>
+<aside class="trip" aria-labelledby="trip-h">
+<h2 id="trip-h">Travel plan</h2>
+<p>Sorting out mobile data before you land makes a trip easier. With Airalo you can buy an eSIM for your destination in advance and install it on your phone, with no physical SIM card or costly roaming. Your phone needs to support eSIM and be carrier-unlocked.</p>
+<p><a class="btn ghost" href="https://airalo.tpx.lv/CN829WPL" target="_blank" rel="sponsored noopener">Browse Airalo eSIM plans</a></p>
+<p class="meta">Advertising link: if you buy through it, we receive a small commission at no extra cost to you.</p>
+</aside>
 <h2>Frequently asked questions</h2>
 <details><summary>How do I mark a country as visited?</summary><p>Tap it on the map and it turns soft blue; tap it again to remove it. Can't spot a tiny one? Use the search box at the top right and mark it straight from the results.</p></details>
 <details><summary>How is my &quot;% of the world&quot; calculated?</summary><p>We divide the number of countries you've marked by 195: the 193 UN member states plus Vatican City and Palestine. So 39 countries means you've seen exactly 20% of the world.</p></details>
