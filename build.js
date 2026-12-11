@@ -28,6 +28,19 @@ const tpTag = TP ? `<script nowprocket data-noptimize="1" data-cfasync="false" d
       document.head.appendChild(script);
   })();
 </script>` : '';
+  // "travel plan" box for guides (front matter: travel: esim), the home page text and the guide index; the link is an affiliate link and is labelled as such
+  const AFF = C.affiliate || {};
+  if (AFF.esim && !/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9]+$/.test(AFF.esim)) throw new Error(`affiliate.esim should be a https://... short link, got ${AFF.esim}`);
+  const tripBox = (travel, lang) => {
+    if (!AFF.esim || !/(^|[,\s])esim($|[,\s])/.test(travel || '')) return '';
+    const tr = lang === 'tr';
+    return `<aside class="trip" aria-labelledby="trip-h">
+<h2 id="trip-h">${tr ? 'Seyahat planı' : 'Travel plan'}</h2>
+<p>${tr ? 'Başka bir ülkeye gitmeden önce mobil internetini ayarlamak yolculuğu kolaylaştırır. Airalo ile gideceğin ülke için eSIM paketini önceden alıp telefonuna yükleyebilirsin; fiziksel SIM kart ya da pahalı dolaşım gerekmez. Telefonunun eSIM desteklemesi ve operatör kilidinin olmaması gerekir.' : 'Sorting out mobile data before you land makes a trip easier. With Airalo you can buy an eSIM for your destination in advance and install it on your phone, with no physical SIM card or costly roaming. Your phone needs to support eSIM and be carrier-unlocked.'}</p>
+<p><a class="btn ghost" href="${AFF.esim}" target="_blank" rel="sponsored noopener">${tr ? 'Airalo eSIM paketlerine bak' : 'Browse Airalo eSIM plans'}</a></p>
+<p class="meta">${tr ? 'Reklam bağlantısı: bu bağlantıdan alışveriş yaparsan sana ek bir ücret yansımadan bize küçük bir komisyon ödenir.' : 'Advertising link: if you buy through it, we receive a small commission at no extra cost to you.'}</p>
+</aside>`;
+  };
 const write = (f, data) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
 const copy = (from, to) => write(to, fs.readFileSync(from));
 
@@ -212,6 +225,7 @@ ${langRedirect}
     const tr = lang === 'tr', homeF = content(`home.${lang}.md`);
     const intro = fs.existsSync(homeF) ? `<section id="intro" aria-label="${tr ? 'worldmap.tech hakkında' : 'About worldmap.tech'}">
 ${md(read(homeF), lang)}
+${tripBox('esim', lang)}
 <h2>${tr ? 'Sıkça sorulan sorular' : 'Frequently asked questions'}</h2>
 ${FAQ[lang].slice(0, 5).map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
 <p><a href="${P.faq}">${tr ? 'Tüm sorular ve cevaplar' : 'All questions and answers'}</a></p>
@@ -321,20 +335,6 @@ ${md(read(content(`about.${lang}.md`)), lang)}
       body: `<h1>${esc(title)}</h1>\n${ownerFill(md(read(f), lang), lang)}\n<p><a class="btn" href="${PAGES[lang].app}">${T[lang].back}</a></p>` }));
   }
 
-  // "travel plan" box at the end of selected guides (front matter: travel: esim); the link is an affiliate link and is labelled as such
-  const AFF = C.affiliate || {};
-  if (AFF.esim && !/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9]+$/.test(AFF.esim)) throw new Error(`affiliate.esim should be a https://... short link, got ${AFF.esim}`);
-  const tripBox = (travel, lang) => {
-    if (!AFF.esim || !/(^|[,\s])esim($|[,\s])/.test(travel || '')) return '';
-    const tr = lang === 'tr';
-    return `<aside class="trip" aria-labelledby="trip-h">
-<h2 id="trip-h">${tr ? 'Seyahat planı' : 'Travel plan'}</h2>
-<p>${tr ? 'Başka bir ülkeye gitmeden önce mobil internetini ayarlamak yolculuğu kolaylaştırır. Airalo ile gideceğin ülke için eSIM paketini önceden alıp telefonuna yükleyebilirsin; fiziksel SIM kart ya da pahalı dolaşım gerekmez. Telefonunun eSIM desteklemesi ve operatör kilidinin olmaması gerekir.' : 'Sorting out mobile data before you land makes a trip easier. With Airalo you can buy an eSIM for your destination in advance and install it on your phone, with no physical SIM card or costly roaming. Your phone needs to support eSIM and be carrier-unlocked.'}</p>
-<p><a class="btn ghost" href="${AFF.esim}" target="_blank" rel="sponsored noopener">${tr ? 'Airalo eSIM paketlerine bak' : 'Browse Airalo eSIM plans'}</a></p>
-<p class="meta">${tr ? 'Reklam bağlantısı: bu bağlantıdan alışveriş yaparsan sana ek bir ücret yansımadan bize küçük bir komisyon ödenir.' : 'Advertising link: if you buy through it, we receive a small commission at no extra cost to you.'}</p>
-</aside>`;
-  };
-
   // guide pages and the guide index
   const fmtDate = (d, lang) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   for (const lang of ['tr', 'en']) {
@@ -346,7 +346,7 @@ ${md(read(content(`about.${lang}.md`)), lang)}
     if (gkeys.length) write(P.guides.slice(1) + 'index.html', page({ lang, key: 'guides', title: idxTitle + ' | worldmap.tech', desc: idxDesc,
       ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: idxTitle, inLanguage: lang, url: C.origin + P.guides,
         hasPart: gkeys.map(k => ({ '@type': 'Article', headline: GUIDES[k][lang].meta.title, url: C.origin + P['g:' + k] })) },
-      body: `<h1>${tr ? 'Rehber' : 'Guides'}</h1>\n<p class="lead">${esc(idxDesc)}</p>\n<ul class="guides">${gkeys.map(card).join('')}</ul>\n<p><a class="btn" href="${P.app}">${t.back}</a></p>` }));
+      body: `<h1>${tr ? 'Rehber' : 'Guides'}</h1>\n<p class="lead">${esc(idxDesc)}</p>\n${tripBox('esim', lang)}\n<ul class="guides">${gkeys.map(card).join('')}</ul>\n<p><a class="btn" href="${P.app}">${t.back}</a></p>` }));
     for (const k of gkeys) {
       const g = GUIDES[k][lang], key = 'g:' + k, url = C.origin + P[key];
       const fig1 = (g.body.match(/\]\(fig:([a-z0-9-]+)/) || [])[1], img = fig1 ? C.origin + figSrc(fig1, lang).url.split('?')[0] : `${C.origin}/assets/og-${lang}.png`;
