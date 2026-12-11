@@ -4,6 +4,7 @@ title: Countries by Continent: How Many Are on Each?
 description: Africa has 54 countries, Asia 48 and Europe 44. How the 195 countries split by continent, where transcontinental countries like Türkiye and Russia go, why Antarctica has none, and continent goals for your map.
 date: 2026-11-04
 related: countries, largest, landlocked
+travel: esim
 ---
 Sort the world's 195 countries by continent and Africa comes out on top: 54 countries on its own, more than a quarter of the total. Asia follows with 48 and Europe with 44. Those numbers can shift by a country or two, though, depending on how you define the continents and where you put the countries that sit on the line. This guide gives the count for each continent, the borderline cases, and a few ways to work through your own map one continent at a time.
 

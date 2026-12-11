@@ -4,6 +4,7 @@ title: Türkiye'nin Komşuları: Sekiz Kara Sınırı Tek Haritada
 description: Türkiye'nin sekiz kara komşusu, sınır kapıları ve deniz komşuları: Yunanistan ve Bulgaristan'dan İran, Irak ve Suriye'ye, Nahçıvan'dan KKTC'ye. Haritanı komşularla 10 ülkeye taşımanın yolu.
 date: 2026-11-04
 related: routes, schengen, continents
+travel: esim
 ---
 Türkiye'nin sekiz kara komşusu var. Trakya'da Yunanistan ve Bulgaristan, kuzeydoğuda Gürcistan, doğuda Ermenistan, Azerbaycan (Nahçıvan üzerinden) ve İran, güneyde de Irak ve Suriye. Akdeniz'de ise kara sınırı olmasa da en yakın komşulardan biri KKTC. Bu yazıda her komşuyu, başlıca sınır kapılarını ve deniz komşularını harita üzerinde bulacaksın.
 

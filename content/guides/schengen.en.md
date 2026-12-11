@@ -4,6 +4,7 @@ title: The Schengen Area on a Map: Which Countries Are In?
 description: All 29 Schengen countries on one map: EU members outside Schengen, Schengen members outside the EU, the microstates, the 90/180 rule and how one trip can add several countries to your map.
 date: 2026-11-04
 related: routes, neighbors, counting
+travel: esim
 ---
 The Schengen Area is a group of European countries that have dropped routine passport checks at their shared borders. As of November 2026 it has 29 members. Twenty-five of them are in the European Union and four are not: Iceland, Liechtenstein, Norway and Switzerland. Once you are inside, you can ride a train or bus from Paris to Prague and on to Budapest without stopping at a border check. For a travel map that is very handy: a single trip in Europe can easily add several countries.
 

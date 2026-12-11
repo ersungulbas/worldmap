@@ -58,3 +58,7 @@ figure.tall img{max-width:600px}
 figcaption{margin-top:9px;color:var(--muted);font-size:14.5px;line-height:1.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure img{filter:brightness(.9)}}
 :root[data-theme="dark"] figure img{filter:brightness(.9)}
+.trip{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px}
+.trip h2{margin:0 0 8px;font-size:20px}
+.trip p{margin:0 0 12px}
+.trip p:last-child{margin-bottom:0}
