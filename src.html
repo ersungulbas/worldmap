@@ -43,6 +43,14 @@ body{background:var(--ocean);color:var(--ink);font-family:var(--f-body);overflow
 /* site only: the map fills the first screen and the intro text sits below it */
 body:has(#intro){margin:0}
 body:has(#intro) #app{position:relative;inset:auto;height:100vh;height:100svh}
+.mapad{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:26px 20px;background:var(--accent);color:#fff;text-decoration:none;font:500 17px/1.45 var(--f-body);text-align:center}
+.mapad-text{display:flex;flex-direction:column;gap:2px}
+.mapad strong{font:800 clamp(22px,4vw,30px)/1.2 var(--f-display)}
+.mapad-cta{background:#fff;color:#0c141e;border-radius:12px;padding:12px 22px;font-weight:700}
+.mapad small{flex-basis:100%;font-size:13px;opacity:.85}
+.mapad:hover .mapad-cta,.mapad:focus-visible .mapad-cta{text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapad{color:#0c141e}}
+:root[data-theme="dark"] .mapad{color:#0c141e}
 #intro{max-width:760px;margin:0 auto;padding:40px 20px calc(48px + env(safe-area-inset-bottom,0px));font-size:16.5px;line-height:1.65;-webkit-user-select:text;user-select:text}
 #intro h2{font:800 clamp(24px,4.4vw,32px)/1.2 var(--f-display);margin:36px 0 12px;letter-spacing:-.01em}
 #intro h2:first-child{margin-top:0}
