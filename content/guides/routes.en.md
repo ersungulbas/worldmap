@@ -4,6 +4,7 @@ title: How to Visit Several Countries in One Trip
 description: Nine regions where small, close-together countries make multi-country trips easy, from Benelux and the Baltics to the Caucasus, with routes and tips.
 updated: 2026-11-04
 related: schengen, neighbors, levels
+travel: esim
 ---
 The easiest way to add several countries in one trip is to pick a region where the countries are small and the borders are close: Benelux, Central Europe, the Baltics, the Western Balkans, Europe's microstates, Georgia and Armenia, mainland Southeast Asia, Central America and the Gulf. Below is a sample route for each, how people usually get around, and one practical tip. Entry rules depend on your passport and change often, so before you book, check your foreign ministry's travel pages and each destination's official website.
 

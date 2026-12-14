@@ -4,6 +4,7 @@ title: Dünyada Kaç Ülke Var? Cevap Kime Sorduğuna Bağlı
 description: En yaygın cevap 195, ama sayı listeyi kimin tuttuğuna göre değişiyor. BM üyeleri, gözlemci devletler, bağımlı bölgeler ve haritamızın sayma yöntemi.
 updated: 2026-11-04
 related: continents, counting, levels
+travel: esim
 ---
 En sık duyacağın cevap 195: Birleşmiş Milletler'e üye 193 ülke, artı BM'de gözlemci devlet statüsündeki Vatikan ve Filistin. Ama bu sayı bir doğa kanunu değil, bir uzlaşma. Tanınması tartışmalı yerleri ya da kendi işlerini büyük ölçüde kendisi yöneten bağımlı bölgeleri de eklediğinde, 300'ü rahatça aşan ciddi listelerle karşılaşırsın. Hangi sayının "doğru" olduğu, aslında hangi soruyu sorduğuna bağlı.
 

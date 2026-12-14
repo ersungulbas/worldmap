@@ -4,6 +4,7 @@ title: Schengen Bölgesi: Hangi Ülkeler Dahil, Harita Üzerinde Nasıl Görün�
 description: Schengen Bölgesi'ndeki 29 ülke tek haritada: AB üyesi olup Schengen'de olmayanlar, Schengen'de olup AB üyesi olmayanlar, mini devletler, 90/180 kuralı ve tek seyahatte birkaç ülke gezmek.
 date: 2026-11-04
 related: routes, neighbors, counting
+travel: esim
 ---
 Schengen Bölgesi, aralarındaki sınırlarda rutin pasaport kontrolünü kaldırmış Avrupa ülkelerinden oluşuyor. Kasım 2026 itibarıyla bölgede 29 ülke var. Bunların 25'i Avrupa Birliği üyesi, dördü ise AB dışından: İzlanda, Liechtenstein, Norveç ve İsviçre. Bölgeye bir kez girdikten sonra Paris'ten Prag'a, oradan Budapeşte'ye otobüsle ya da trenle sınır kontrolüne takılmadan geçebiliyorsun. Seyahat haritası açısından bu çok kullanışlı: Avrupa'da tek bir yolculuk, birkaç ülkeyi kolayca haritana ekleyebilir.
 

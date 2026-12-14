@@ -4,6 +4,7 @@ title: Kıtalara Göre Ülkeler: Hangi Kıtada Kaç Ülke Var?
 description: Afrika'da 54, Asya'da 48, Avrupa'da 44 ülke: 195 ülkenin kıtalara dağılımı, iki kıtaya yayılan Türkiye ve Rusya gibi ülkeler, Antarktika ve haritada kıta kıta ilerlemek için fikirler.
 date: 2026-11-04
 related: countries, largest, landlocked
+travel: esim
 ---
 Dünyadaki 195 ülkeyi kıtalara ayırdığında en kalabalık kıtanın Afrika olduğunu görürsün: tek başına 54 ülke, yani bütün ülkelerin dörtte birinden fazlası. Onu 48 ülkeyle Asya, 44 ülkeyle Avrupa izliyor. Ama bu sayılar kıtaları nasıl tanımladığına ve sınırdaki ülkeleri nereye koyduğuna göre birkaç ülke oynayabilir. Bu yazıda her kıtanın ülke sayısını, tartışmalı kalan örnekleri ve kendi haritanda kıta kıta ilerlemenin yollarını bulacaksın.
 

@@ -4,6 +4,7 @@ title: Türkiye's Neighbors: Eight Land Borders on One Map
 description: Türkiye's eight land neighbors, their main border crossings and its neighbors by sea, from Greece and Bulgaria to Iran, Iraq and Syria, plus Nakhchivan and Northern Cyprus. How neighbors alone can take a map to 10.
 date: 2026-11-04
 related: routes, schengen, continents
+travel: esim
 ---
 Türkiye has eight land neighbors. Greece and Bulgaria are in Thrace, Georgia is to the northeast, Armenia, Azerbaijan (through Nakhchivan) and Iran are to the east, and Iraq and Syria are to the south. In the Mediterranean, Northern Cyprus has no land border with Türkiye but is one of its closest neighbors. This guide places each one on the map with its main border crossings, and covers the neighbors by sea.
 
