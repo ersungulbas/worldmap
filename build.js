@@ -223,9 +223,14 @@ ${langRedirect}
 <p><a href="${P.guides}">${lang === 'tr' ? 'Rehber' : 'Guides'}</a> · <a href="${P.about}">${lang === 'tr' ? 'Hakkında' : 'About'}</a> · <a href="${P.faq}">${lang === 'tr' ? 'Sıkça sorulan sorular' : 'FAQ'}</a> · <a href="${P.privacy}">${lang === 'tr' ? 'Gizlilik' : 'Privacy'}</a> · <a href="${P.terms}">${lang === 'tr' ? 'Koşullar' : 'Terms'}</a> · <a href="${P.contact}">${T[lang].contact}</a></p></div></noscript>`;
     // text under the map: what the tool is, how to use it, a few FAQ answers and the guides
     const tr = lang === 'tr', homeF = content(`home.${lang}.md`);
-    const intro = fs.existsSync(homeF) ? `<section id="intro" aria-label="${tr ? 'worldmap.tech hakkında' : 'About worldmap.tech'}">
+    const banner = !(C.affiliate && C.affiliate.esim) ? '' : `<a class="mapad" href="${C.affiliate.esim}" target="_blank" rel="sponsored noopener">
+<span class="mapad-text"><strong>${tr ? 'Yurt dışına mı gidiyorsun?' : 'Travelling abroad?'}</strong><span>${tr ? 'eSIM paketini yola çıkmadan al, iner inmez internete bağlan.' : 'Get your eSIM before you leave and be online when you land.'}</span></span>
+<span class="mapad-cta">${tr ? 'Airalo paketlerine bak' : 'Browse Airalo plans'}</span>
+<small>${tr ? 'Reklam bağlantısı: satın alırsan sana ek ücret yansımadan komisyon kazanırız.' : 'Advertising link: if you buy, we earn a commission at no extra cost to you.'}</small>
+</a>
+`;
+    const intro = fs.existsSync(homeF) ? `${banner}<section id="intro" aria-label="${tr ? 'worldmap.tech hakkında' : 'About worldmap.tech'}">
 ${md(read(homeF), lang)}
-${tripBox('esim', lang)}
 <h2>${tr ? 'Sıkça sorulan sorular' : 'Frequently asked questions'}</h2>
 ${FAQ[lang].slice(0, 5).map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
 <p><a href="${P.faq}">${tr ? 'Tüm sorular ve cevaplar' : 'All questions and answers'}</a></p>

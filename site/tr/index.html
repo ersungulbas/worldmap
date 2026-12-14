@@ -85,6 +85,14 @@ body{background:var(--ocean);color:var(--ink);font-family:var(--f-body);overflow
 /* site only: the map fills the first screen and the intro text sits below it */
 body:has(#intro){margin:0}
 body:has(#intro) #app{position:relative;inset:auto;height:100vh;height:100svh}
+.mapad{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:26px 20px;background:var(--accent);color:#fff;text-decoration:none;font:500 17px/1.45 var(--f-body);text-align:center}
+.mapad-text{display:flex;flex-direction:column;gap:2px}
+.mapad strong{font:800 clamp(22px,4vw,30px)/1.2 var(--f-display)}
+.mapad-cta{background:#fff;color:#0c141e;border-radius:12px;padding:12px 22px;font-weight:700}
+.mapad small{flex-basis:100%;font-size:13px;opacity:.85}
+.mapad:hover .mapad-cta,.mapad:focus-visible .mapad-cta{text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapad{color:#0c141e}}
+:root[data-theme="dark"] .mapad{color:#0c141e}
 #intro{max-width:760px;margin:0 auto;padding:40px 20px calc(48px + env(safe-area-inset-bottom,0px));font-size:16.5px;line-height:1.65;-webkit-user-select:text;user-select:text}
 #intro h2{font:800 clamp(24px,4.4vw,32px)/1.2 var(--f-display);margin:36px 0 12px;letter-spacing:-.01em}
 #intro h2:first-child{margin-top:0}
@@ -264,6 +272,11 @@ a:focus-visible,#legal button:focus-visible,#res .tg:focus-visible{outline:2px s
   <div id="consent" class="chip" role="region" aria-labelledby="consentP" hidden><p id="consentP"></p><div class="btns"><button id="cNo"></button><button id="cYes"></button></div></div>
   <footer id="legal"><span>Bilgiler genel amaçlıdır ve hiçbir garanti verilmeden sunulur.</span><i aria-hidden="true">·</i><a href="#intro">Nasıl çalışır?</a><i aria-hidden="true">·</i><a href="/rehber/">Rehber</a><i aria-hidden="true">·</i><a href="/kosullar/">Koşullar</a><i aria-hidden="true">·</i><a href="/gizlilik/">Gizlilik</a><i aria-hidden="true">·</i><a href="/sss/">SSS</a><i aria-hidden="true">·</i><a href="/iletisim/">İletişim</a><i aria-hidden="true">·</i><a href="/" hreflang="en" lang="en">English</a></footer>
 </div>
+<a class="mapad" href="https://airalo.tpx.lv/CN829WPL" target="_blank" rel="sponsored noopener">
+<span class="mapad-text"><strong>Yurt dışına mı gidiyorsun?</strong><span>eSIM paketini yola çıkmadan al, iner inmez internete bağlan.</span></span>
+<span class="mapad-cta">Airalo paketlerine bak</span>
+<small>Reklam bağlantısı: satın alırsan sana ek ücret yansımadan komisyon kazanırız.</small>
+</a>
 <section id="intro" aria-label="worldmap.tech hakkında">
 <h2>Gittiğin ülkelerin ücretsiz haritası</h2>
 <p>worldmap.tech, &quot;kaç ülke gezdin?&quot; sorusunu görebileceğin, kaydedebileceğin ve paylaşabileceğin bir haritaya çevirir. Gittiğin her ülkeye dokun, rengi değişsin. Ülke sayın, dünyanın yüzde kaçını gördüğün ve gezgin seviyen sen işaretledikçe güncellenir. Hesap açman, uygulama indirmen ya da e-posta vermen gerekmez. Yukarıdaki harita aracın kendisidir ve işaretlediğin her şey kendi tarayıcında kalır.</p>
@@ -275,12 +288,6 @@ a:focus-visible,#legal button:focus-visible,#res .tg:focus-visible{outline:2px s
 <p>Seviyen ülke sayınla birlikte yükselir: ilk ülkenle Meraklı Yolcu, 5 ülkede Gezgin, 10'da Kaşif, 20'de Dünya Gezgini, 35'te Pasaport Ustası, 60'ta Efsane Gezgin, 100'de Dünya Vatandaşı. Ne kadar yol aldığını ve bir sonraki eşiğin nerede olduğunu görmenin keyifli bir yolu.</p>
 <h2>Hangi ziyaret sayılır?</h2>
 <p>Bu senin kararın ve tek bir doğru cevabı yok. Bazı gezginler havalimanı aktarmasını da sayar, bazıları ise bir ülkeyi ancak orada bir gece kaldıktan ya da havalimanından çıktıktan sonra sayar. Hangi kuralı seçersen seç, her ülkede aynı kuralı uygulamak haritanı dürüst tutar. Aktarmalar, kruvaziyer durakları ve günübirlik sınır geçişleri için <a href="/rehber/hangi-ziyaret-sayilir/">Hangi ziyaret sayılır</a> rehberimize bakabilirsin.</p>
-<aside class="trip" aria-labelledby="trip-h">
-<h2 id="trip-h">Seyahat planı</h2>
-<p>Başka bir ülkeye gitmeden önce mobil internetini ayarlamak yolculuğu kolaylaştırır. Airalo ile gideceğin ülke için eSIM paketini önceden alıp telefonuna yükleyebilirsin; fiziksel SIM kart ya da pahalı dolaşım gerekmez. Telefonunun eSIM desteklemesi ve operatör kilidinin olmaması gerekir.</p>
-<p><a class="btn ghost" href="https://airalo.tpx.lv/CN829WPL" target="_blank" rel="sponsored noopener">Airalo eSIM paketlerine bak</a></p>
-<p class="meta">Reklam bağlantısı: bu bağlantıdan alışveriş yaparsan sana ek bir ücret yansımadan bize küçük bir komisyon ödenir.</p>
-</aside>
 <h2>Sıkça sorulan sorular</h2>
 <details><summary>Bir ülkeyi nasıl işaretlerim?</summary><p>Haritada ülkeye dokun, açık maviye dönsün; vazgeçersen bir kez daha dokunman yeterli. Küçük bir ülkeyi bulamıyorsan sağ üstteki arama kutusunu kullan, sonuçlardan hemen işaretleyebilirsin.</p></details>
 <details><summary>Dünyanın yüzde kaçını gördüğüm nasıl hesaplanıyor?</summary><p>İşaretlediğin ülke sayısı 195'e bölünüyor: BM'ye üye 193 ülke, artı Vatikan ve Filistin. Yani 39 ülke gezdiysen dünyanın tam %20'sini görmüşsün demektir.</p></details>

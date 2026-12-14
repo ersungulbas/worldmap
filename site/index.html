@@ -85,6 +85,14 @@ body{background:var(--ocean);color:var(--ink);font-family:var(--f-body);overflow
 /* site only: the map fills the first screen and the intro text sits below it */
 body:has(#intro){margin:0}
 body:has(#intro) #app{position:relative;inset:auto;height:100vh;height:100svh}
+.mapad{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:26px 20px;background:var(--accent);color:#fff;text-decoration:none;font:500 17px/1.45 var(--f-body);text-align:center}
+.mapad-text{display:flex;flex-direction:column;gap:2px}
+.mapad strong{font:800 clamp(22px,4vw,30px)/1.2 var(--f-display)}
+.mapad-cta{background:#fff;color:#0c141e;border-radius:12px;padding:12px 22px;font-weight:700}
+.mapad small{flex-basis:100%;font-size:13px;opacity:.85}
+.mapad:hover .mapad-cta,.mapad:focus-visible .mapad-cta{text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapad{color:#0c141e}}
+:root[data-theme="dark"] .mapad{color:#0c141e}
 #intro{max-width:760px;margin:0 auto;padding:40px 20px calc(48px + env(safe-area-inset-bottom,0px));font-size:16.5px;line-height:1.65;-webkit-user-select:text;user-select:text}
 #intro h2{font:800 clamp(24px,4.4vw,32px)/1.2 var(--f-display);margin:36px 0 12px;letter-spacing:-.01em}
 #intro h2:first-child{margin-top:0}
@@ -264,6 +272,11 @@ a:focus-visible,#legal button:focus-visible,#res .tg:focus-visible{outline:2px s
   <div id="consent" class="chip" role="region" aria-labelledby="consentP" hidden><p id="consentP"></p><div class="btns"><button id="cNo"></button><button id="cYes"></button></div></div>
   <footer id="legal"><span>Information is for general purposes only and provided without warranty.</span><i aria-hidden="true">·</i><a href="#intro">How it works</a><i aria-hidden="true">·</i><a href="/guides/">Guides</a><i aria-hidden="true">·</i><a href="/terms/">Terms</a><i aria-hidden="true">·</i><a href="/privacy/">Privacy</a><i aria-hidden="true">·</i><a href="/faq/">FAQ</a><i aria-hidden="true">·</i><a href="/contact/">Contact</a><i aria-hidden="true">·</i><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></footer>
 </div>
+<a class="mapad" href="https://airalo.tpx.lv/CN829WPL" target="_blank" rel="sponsored noopener">
+<span class="mapad-text"><strong>Travelling abroad?</strong><span>Get your eSIM before you leave and be online when you land.</span></span>
+<span class="mapad-cta">Browse Airalo plans</span>
+<small>Advertising link: if you buy, we earn a commission at no extra cost to you.</small>
+</a>
 <section id="intro" aria-label="About worldmap.tech">
 <h2>A free map of the countries you've visited</h2>
 <p>worldmap.tech turns &quot;how many countries have you been to?&quot; into a map you can see, save and share. Tap each country you've visited and it lights up. Your count, your share of the world and your traveler level update as you go. There is no account, no app to install and no email to give. The map above is the whole tool, and everything you mark stays in your own browser.</p>
@@ -275,12 +288,6 @@ a:focus-visible,#legal button:focus-visible,#res .tg:focus-visible{outline:2px s
 <p>Your level grows with your count: Curious Traveler from your first country, Wanderer at 5, Explorer at 10, Globetrotter at 20, Passport Pro at 35, Travel Legend at 60 and Citizen of the World at 100. It is a light way to see how far you've come and what the next milestone looks like.</p>
 <h2>What counts as a visit?</h2>
 <p>That is your call, and there is no single right answer. Some travelers count an airport transfer, others only count a country once they've spent a night there or left the airport. Whatever rule you pick, using the same rule for every country is what makes your map honest. <a href="/guides/what-counts-as-visiting-a-country/">Our guide on what counts as a visit</a> walks through layovers, cruise stops and border day trips.</p>
-<aside class="trip" aria-labelledby="trip-h">
-<h2 id="trip-h">Travel plan</h2>
-<p>Sorting out mobile data before you land makes a trip easier. With Airalo you can buy an eSIM for your destination in advance and install it on your phone, with no physical SIM card or costly roaming. Your phone needs to support eSIM and be carrier-unlocked.</p>
-<p><a class="btn ghost" href="https://airalo.tpx.lv/CN829WPL" target="_blank" rel="sponsored noopener">Browse Airalo eSIM plans</a></p>
-<p class="meta">Advertising link: if you buy through it, we receive a small commission at no extra cost to you.</p>
-</aside>
 <h2>Frequently asked questions</h2>
 <details><summary>How do I mark a country as visited?</summary><p>Tap it on the map and it turns soft blue; tap it again to remove it. Can't spot a tiny one? Use the search box at the top right and mark it straight from the results.</p></details>
 <details><summary>How is my &quot;% of the world&quot; calculated?</summary><p>We divide the number of countries you've marked by 195: the 193 UN member states plus Vatican City and Palestine. So 39 countries means you've seen exactly 20% of the world.</p></details>
